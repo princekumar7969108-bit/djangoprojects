@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="container w-75 mx-auto p-5 mt-5 fs-1 border border-2">
+    <h1>BMI</h1>
+    {{form}}
+          <button type="submit" class="btn btn-primary mb-3 mt-2">Calculate</button>
+
+{% if result %}
+    <h1>Bmi is :{{result}}</h1>
+ {% endif %}
+</div>
+</form>
+{% endblock %}

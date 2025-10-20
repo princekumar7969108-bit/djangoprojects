@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<form method="post">
+    {% csrf_token %}
+    {{form}}
+    <div class="mb-3">
+        <input type="submit" value="Add">
+    </div>
+</form>
+{% if result %}
+    <h1>Sum is :{{result}}</h1>
+ {% endif %}
+</div>
+{% endblock %}

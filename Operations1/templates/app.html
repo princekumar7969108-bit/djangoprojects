@@ -1,0 +1,19 @@
+{% extends 'base1.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+ <div class="container w-75 mx-auto p-5 mt-5 fs-1 border border-2 text-center ">
+        <h3>Calorie Calculator</h3>
+<form method="post">
+    {% csrf_token %}
+
+           {{form|crispy}}
+     <div class="mb-3 mt-3  ">
+        <input type="submit" value="Calculate">
+    </div>
+
+</form>
+{% if result %}
+    <h1>you need {{result}} calorie inorder to maintain your weight</h1>
+ {% endif %}
+</div>
+{% endblock %}

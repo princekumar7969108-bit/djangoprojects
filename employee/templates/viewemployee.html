@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container w-auto mx-auto  p-5 mt-5  border border-2 text-center ">
+<h1>View Employee</h1>
+ <form method="post" enctype="multipart/form-data">
+
+     <style>
+    table,tr,th,td{
+    border:2px solid black;
+    border-collapse:collapse;
+    padding:10px;
+    }
+</style>
+
+  <table class="table table-bordered table-hover align-middle">
+
+      <tr>
+          <th>Employee ID</th>
+          <th>Employee Name</th>
+          <th>Image</th>
+          <th>Phone Number</th>
+          <th>Email</th>
+          <th>Designation</th>
+          <th>Salary</th>
+      </tr>
+
+       {% for i in details %}
+      <tr>
+          <td>{{i.emp_id}}</td>
+          <td>{{i.emp_name}}</td>
+           <td><img src="{{i.image.url}}" height="100px" width="100px"></td>
+          <td>{{i.phone}}</td>
+          <td>{{i.email}}</td>
+          <td>{{i.designation}}</td>
+          <td>{{i.salary}}</td>
+          {% endfor %}
+      </tr>
+  </table>
+
+
+
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<div class="container border border-3 border-secondary p-5 mt-5 text-center">
+    <h2>Login</h2>
+<form method="post">
+        {% csrf_token %}
+    {{form|crispy}}
+    <input type="submit">
+     <a href="{% url 'users:password_reset' %}"><span class="text-danger"> Forgot Password</span></a>
+
+
+    </form>
+
+    {% if messages %}
+    <ul type="none">
+        {% for i in messages %}
+        <li>{{i}}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</div>
+{% endblock %}
